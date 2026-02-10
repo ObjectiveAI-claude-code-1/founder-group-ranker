@@ -1,0 +1,37 @@
+{
+  "description": "Default profile",
+  "tasks": [
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "technical-capability-ranker",
+      "commit": "de1ae2b09b9f807c73ff54f8a6c9a31a6150607c"
+    },
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "exceptional-capability-ranker",
+      "commit": "586d8da89355e752e7121e5dda49ca184911cfd7"
+    },
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "resourcefulness-ranker",
+      "commit": "db8f7f1302595550af87beb0e1de2f4a4868b15a"
+    },
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "team-dynamics-ranker",
+      "commit": "7b240abda7b1d7db9bb9f183505c84626fec5235"
+    },
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "commitment-ranker",
+      "commit": "535560b24fe5c7862e285929b7cdd46208214926"
+    }
+  ],
+  "profile": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ]
+}

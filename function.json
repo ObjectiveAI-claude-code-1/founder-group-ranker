@@ -1,0 +1,228 @@
+{
+  "type": "vector.function",
+  "description": "Ranks founder groups (founding teams) by their overall quality and potential for success. Compares teams across technical capability, exceptional accomplishments, resourcefulness, team dynamics, and commitment. Returns a probability distribution where higher scores indicate stronger founding teams.",
+  "input_schema": {
+    "type": "object",
+    "description": "Input for ranking founder groups (founding teams). Contains an array of teams to compare.",
+    "properties": {
+      "items": {
+        "type": "array",
+        "description": "Array of founder groups (teams) to rank. Each item is an array of founder objects representing one founding team.",
+        "minItems": 2,
+        "items": {
+          "type": "array",
+          "description": "A founder group (team) consisting of one or more founders",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "description": "A single founder with their profile information",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Full name of the founder"
+              },
+              "age": {
+                "type": "integer",
+                "description": "Age of the founder in years"
+              },
+              "gender": {
+                "type": "string",
+                "description": "Gender of the founder"
+              },
+              "city": {
+                "type": "string",
+                "description": "City where the founder is located"
+              },
+              "role": {
+                "type": "string",
+                "description": "Role/title of the founder (e.g., CEO, CTO, COO)"
+              },
+              "percent_equity": {
+                "type": "integer",
+                "description": "Percentage of equity held by this founder (0-100)"
+              },
+              "technical_founder": {
+                "type": "boolean",
+                "description": "Whether this founder is a technical founder"
+              },
+              "in_school": {
+                "type": "boolean",
+                "description": "Whether this founder is currently in school"
+              },
+              "commit_exclusively": {
+                "type": "boolean",
+                "description": "Whether this founder is committed exclusively to this venture"
+              },
+              "education": {
+                "type": "array",
+                "description": "Array of education records",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "institution": {
+                      "type": "string",
+                      "description": "Name of educational institution"
+                    },
+                    "degree": {
+                      "type": "string",
+                      "description": "Type of degree (e.g., BS, MS, PhD, MBA)"
+                    },
+                    "field": {
+                      "type": "string",
+                      "description": "Field of study"
+                    },
+                    "year": {
+                      "type": "integer",
+                      "description": "Graduation year"
+                    }
+                  },
+                  "required": [
+                    "institution",
+                    "degree",
+                    "field",
+                    "year"
+                  ]
+                }
+              },
+              "work_history": {
+                "type": "array",
+                "description": "Array of work experience records",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "company": {
+                      "type": "string",
+                      "description": "Company name"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Job title"
+                    },
+                    "start_year": {
+                      "type": "integer",
+                      "description": "Year started at the company"
+                    },
+                    "end_year": {
+                      "type": "integer",
+                      "description": "Year ended at the company"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "Description of role and accomplishments"
+                    }
+                  },
+                  "required": [
+                    "company",
+                    "title",
+                    "start_year",
+                    "end_year",
+                    "description"
+                  ]
+                }
+              },
+              "hacked_system": {
+                "type": "string",
+                "description": "Response to 'Tell us about a time you hacked a system'"
+              },
+              "impressive_thing": {
+                "type": "string",
+                "description": "Response to 'What is the most impressive thing you have done?'"
+              },
+              "built_things": {
+                "type": "string",
+                "description": "Response to 'What have you built?'"
+              },
+              "accolades": {
+                "type": "string",
+                "description": "Awards, recognition, and accolades received"
+              }
+            },
+            "required": [
+              "name",
+              "role",
+              "percent_equity",
+              "technical_founder",
+              "in_school",
+              "commit_exclusively"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "items"
+    ]
+  },
+  "input_maps": [],
+  "tasks": [
+    {
+      "type": "vector.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "technical-capability-ranker",
+      "commit": "de1ae2b09b9f807c73ff54f8a6c9a31a6150607c",
+      "input": {
+        "$jmespath": "input"
+      },
+      "output": {
+        "$starlark": "output"
+      }
+    },
+    {
+      "type": "vector.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "exceptional-capability-ranker",
+      "commit": "586d8da89355e752e7121e5dda49ca184911cfd7",
+      "input": {
+        "$jmespath": "input"
+      },
+      "output": {
+        "$starlark": "output"
+      }
+    },
+    {
+      "type": "vector.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "resourcefulness-ranker",
+      "commit": "db8f7f1302595550af87beb0e1de2f4a4868b15a",
+      "input": {
+        "$jmespath": "input"
+      },
+      "output": {
+        "$starlark": "output"
+      }
+    },
+    {
+      "type": "vector.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "team-dynamics-ranker",
+      "commit": "7b240abda7b1d7db9bb9f183505c84626fec5235",
+      "input": {
+        "$jmespath": "input"
+      },
+      "output": {
+        "$starlark": "output"
+      }
+    },
+    {
+      "type": "vector.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "commitment-ranker",
+      "commit": "535560b24fe5c7862e285929b7cdd46208214926",
+      "input": {
+        "$jmespath": "input"
+      },
+      "output": {
+        "$starlark": "output"
+      }
+    }
+  ],
+  "output_length": {
+    "$starlark": "len(input['items'])"
+  },
+  "input_split": {
+    "$starlark": "[{'items': [item]} for item in input['items']]"
+  },
+  "input_merge": {
+    "$starlark": "{'items': [sub['items'][0] for sub in input]}"
+  }
+}
